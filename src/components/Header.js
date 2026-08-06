@@ -21,11 +21,17 @@ const Header = () => {
                                     <li>
                                         <Link href="/products">Products</Link>
                                     </li>
+                                    <li>
+                                        <Link href="/about">About Us</Link>
+                                    </li>
                                     {/* <li><a href="#">Products</a></li>
                                     <li><a href="#">Categories</a></li>
                                     <li><a href="#">Review</a></li> */}
                                     <li>
                                         <Link href="/blog">Blogs</Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/contact">Contact Us</Link>
                                     </li>
                                 </ul>
                             </nav>
