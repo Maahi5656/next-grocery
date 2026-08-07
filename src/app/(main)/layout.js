@@ -1,7 +1,7 @@
 import { Poppins } from "next/font/google";
 import Script from "next/script";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./globals.css";
+import "../globals.css";
 
 
 import Header from '@/components/Header.js'

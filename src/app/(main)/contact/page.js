@@ -1,7 +1,7 @@
 import React from 'react'
 
 import './style.css'
-import '../globals.css'
+import '../../globals.css'
 
 const Contact = () => {
     return (
