@@ -4,14 +4,14 @@ import Image from 'next/image'
 
 import './style.css'
 import '../../globals.css'
-import image01 from '../../../../public/images/cat-1.png'
-import image02 from '../../../../public/images/cat-1.png'
-import image03 from '../../../../public/images/cat-1.png'
-import image04 from '../../../../public/images/cat-1.png'
-import image05 from '../../../../public/images/cat-1.png'
-import image06 from '../../../../public/images/cat-1.png'
-import image07 from '../../../../public/images/cat-1.png'
-import image08 from '../../../../public/images/cat-1.png'
+// import image01 from '../../../../public/images/cat-1.png'
+// import image02 from '../../../../public/images/cat-1.png'
+// import image03 from '../../../../public/images/cat-1.png'
+// import image04 from '../../../../public/images/cat-1.png'
+// import image05 from '../../../../public/images/cat-1.png'
+// import image06 from '../../../../public/images/cat-1.png'
+// import image07 from '../../../../public/images/cat-1.png'
+// import image08 from '../../../../public/images/cat-1.png'
 
 const About = () => {
     return (
@@ -37,24 +37,24 @@ Our commitment goes beyond groceries. We champion sustainable farming, fair trad
                             </div>
                             <div className="col-md-6">
                                 <div className="row">
-                                    <div className="col-md-6">
+                                    <div className="col-md-6 col-sm-6">
                                         <div className="about-small-img">
-                                            <Image src={image01} alt="cat1" />
+                                             <Image src="/images/vegetable.png" alt="Vegetables" width={200} height={200} />
                                         </div>
                                     </div>
-                                    <div className="col-md-6">
+                                    <div className="col-md-6 col-sm-6">
                                         <div className="about-small-img">
-                                            <Image src={image02} alt="cat2" />
+                                            <Image src="/images/fruits.png" alt="Fresh Fruits" width={200} height={200} />
                                         </div>
                                     </div>
-                                    <div className="col-md-6">
+                                    <div className="col-md-6 col-sm-6">
                                         <div className="about-small-img">
-                                            <Image src={image03} alt="cat3" />
+                                            <Image src="/images/dairy.png" alt="Dairy Products" width={200} height={200} />
                                         </div>
                                     </div>
-                                    <div className="col-md-6">
+                                    <div className="col-md-6 col-sm-6">
                                         <div className="about-small-img">
-                                            <Image src={image04} alt="cat4" />
+                                            <Image src="/images/meat.png" alt="Free Meat" width={200} height={200} />
                                         </div>
                                     </div>
                                 </div>
@@ -71,28 +71,28 @@ Our commitment goes beyond groceries. We champion sustainable farming, fair trad
                         <div className="row core-values-content">
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="core-values-card">
-                                    <Image src={image04} alt="" style={{display: "inline-block"}} />
+                                    <Image src="/images/feature-img-1.png" width={200} height={200} alt="" style={{display: "inline-block"}} />
                                     <h2>100% Organic</h2>
                                     <p>All our produce is certified organic, sourced directly from trusted farms</p>
                                 </div>
                             </div>
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="core-values-card">
-                                    <Image src={image01} alt="cat01" style={{display: "inline-block"}} />
+                                    <Image src="/images/feature-img-2.png" width={200} height={200} alt="cat01" style={{display: "inline-block"}} />
                                     <h2>Free Delivery</h2>
                                     <p>Get free delivery on orders above $50. Fresh at your doorstep</p>
                                 </div>
                             </div>
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="core-values-card">
-                                    <Image src={image02} alt="" style={{display: "inline-block"}} />
+                                    <Image src="/images/feature-img-3.png" width={200} height={200} alt="" style={{display: "inline-block"}} />
                                     <h2>Easy Payment</h2>
                                     <p>Multiple secure payment options for a seamless chechout experience</p>
                                 </div>
                             </div>
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="core-values-card">
-                                    <Image src={image03} alt="" style={{display: "inline-block"}} />
+                                    <Image src="/images/feature-img-2.png" width={200} height={200} alt="" style={{display: "inline-block"}} />
                                     <h2>Easy Returns</h2>
                                     <p>Not satisfied? Return within 24 hours, no questions asked</p>
                                 </div>
@@ -109,7 +109,7 @@ Our commitment goes beyond groceries. We champion sustainable farming, fair trad
                         <div className="row team-member-info">
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="member-info-card">
-                                    <Image src={image08} alt="" />
+                                    <Image src="/images/fruits.png" alt="" width={200} height={200} />
                                     <div className="member-info-text">
                                         <h2>James Miller</h2>
                                         <p>Founder & CEO</p>
@@ -118,7 +118,7 @@ Our commitment goes beyond groceries. We champion sustainable farming, fair trad
                             </div>
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="member-info-card">
-                                    <Image src={image07} alt="" />
+                                    <Image src="/images/fruits.png" alt="" width={200} height={200} />
                                     <div className="member-info-text">
                                         <h2>James Miller</h2>
                                         <p>Founder & CEO</p>
@@ -127,7 +127,7 @@ Our commitment goes beyond groceries. We champion sustainable farming, fair trad
                             </div>
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="member-info-card">
-                                    <Image src={image06} alt="" />
+                                    <Image src="/images/fruits.png" alt="" width={200} height={200} />
                                     <div className="member-info-text">
                                         <h2>James Miller</h2>
                                         <p>Founder & CEO</p>
@@ -136,7 +136,7 @@ Our commitment goes beyond groceries. We champion sustainable farming, fair trad
                             </div>
                             <div className="col-lg-3 col-md-6 col-sm-12">
                                 <div className="member-info-card">
-                                    <Image src={image05} alt="" />
+                                    <Image src="/images/fruits.png" alt="" width={200} height={200} />
                                     <div className="member-info-text">
                                         <h2>James Miller</h2>
                                         <p>Founder & CEO</p>

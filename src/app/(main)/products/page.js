@@ -3,18 +3,32 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import { useDispatch } from 'react-redux'
 
 import { PRODUCTS } from '@/product'
+import ProductCard from '@/components/ProductCard'
+import { addItem } from '@/store/slices/cartSlice'
 
 const Products = () => {
 
-    const [products, setProducts] = useState([]); 
+    // const [products, setProducts] = useState([]); 
+    // const [isAddedToCart, setIsAddedToCart] = useState(false);
+    // const dispatch = useDispatch();
 
-    useEffect(()=>{
-        setProducts(PRODUCTS);
-    },[]);
+    // useEffect(()=>{
+    //     setProducts(PRODUCTS);
+    // },[]);
 
-    console.log(products);
+    // const handleAddToCart=(item)=>{
+    //     dispatch(addItem(item));
+    //     setIsAddedToCart(true);
+
+    //     setTimeout(()=>{
+    //         setIsAddedToCart(false);
+    //     }, 1000)
+    // };
+
+    // console.log(products);
 
     return (
         <>
@@ -36,18 +50,21 @@ const Products = () => {
                             <li><a href=""></a>Diary Products</li>
                             <li><a href=""></a>Meats</li>
                         </ul>
-                        <div className="feature-box-container product-box-container owl-carousel owl-theme">
+                        <div className="feature-box-container product-box-container">
                             {
-                                products.map((product,index)=>{
-                                    return (
-                                        <div className="product-box feature-box" key={index}>
-                                            <Image src={product.image} alt={product.image} />
-                                            <h2>{ product.name }</h2>
-                                            <p>$ { product.price }</p>
-                                            <a href="" className="button add-cart-button">Add To Cart</a>
-                                        </div>                                        
-                                    )
-                                })
+                                PRODUCTS.map((item)=>(
+                                    <ProductCard key={item.id} product={item} />
+                                )
+                                    // return (
+                                    //     <div className="product-box feature-box" key={index}>
+                                    //         <Image src={product.image} alt={product.image} />
+                                    //         <h2>{ product.name }</h2>
+                                    //         <p><b>Price:</b> ${ product.price.toLocaleString() }</p>
+                                    //         <button className="button add-cart-button" onClick={()=>handleAddToCart(product)}>{isAddedToCart ? "Added" : "Add To Cart"}</button>
+                                    //     </div>                                        
+                                    // )
+                                // })
+                                )
                             }                            
                             {/* 
                             <div className="product-box feature-box">

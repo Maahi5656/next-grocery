@@ -1,5 +1,7 @@
 import React from 'react'
 
+import Link from 'next/link'
+
 import './style.css'
 import '../../globals.css'
 
@@ -9,7 +11,7 @@ const Login = () => {
             <section className="products-banner">
                 <div className="products-banner-content">
                     <div className="container text-center">
-                        <h4>Contact Us</h4>
+                        <h4>Login</h4>
                     </div>
                 </div>
             </section>
@@ -25,12 +27,12 @@ const Login = () => {
                                     <div className="row">
                                         <div className="col-12">
                                             <div className="form-group">
-                                                <input className="form-control m-0" type="text" name="name" placeholder="Username or Email" />
+                                                <input className="form-control m-0" type="text" placeholder="Username or Email" />
                                             </div>
                                         </div>
                                         <div className="col-12">
                                             <div className="form-group">
-                                                <input className="form-control m-0" type="password" name="password" placeholder="Password" />
+                                                <input className="form-control m-0" type="password" placeholder="Password" />
                                             </div>
                                         </div>
                                         <div className="col-lg-6 col-md-6" style={{"lineHeight": 1.25}}>
@@ -42,7 +44,7 @@ const Login = () => {
                                             </button>
                                         </div>
                                         <div className="col-12">
-                                            <p className="account-desc">Not a member?   <a href="sign-up.html">Register</a></p>
+                                            <p className="account-desc">Not a member? <Link href="/register">Register</Link></p>
                                         </div>
                                     </div>
                                 </form>

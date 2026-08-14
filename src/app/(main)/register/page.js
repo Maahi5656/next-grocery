@@ -1,5 +1,7 @@
 import React from 'react'
 
+import Link from 'next/link'
+
 import './style.css'
 import '../../globals.css'
 
@@ -9,7 +11,7 @@ const Register = () => {
             <section className="products-banner">
                 <div className="products-banner-content">
                     <div className="container text-center">
-                        <h4>Contact Us</h4>
+                        <h4>Register</h4>
                     </div>
                 </div>
             </section>
@@ -63,7 +65,7 @@ const Register = () => {
                                             </button>
                                         </div>
                                         <div className="col-12">
-                                            <p className="account-desc">Already Have An Account?   <a href="sign-up.html">Login</a></p>
+                                            <p className="account-desc">Already Have An Account?   <Link href="/login">Login</Link></p>
                                         </div>
                                     </div>
                                 </form>

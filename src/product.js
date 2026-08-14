@@ -90,4 +90,4 @@ export const PRODUCTS = [
         quantity: 1,
         category: 'vegatable'
     }
-]
+];

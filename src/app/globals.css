@@ -59,7 +59,7 @@ header{
     position: fixed;
     width: 100%;
     top: 0;
-    z-index: 999;
+    z-index: 90;
     background-color: #fff;
     box-shadow: var(--box-shadow);
     padding: 20px 0;
@@ -109,6 +109,7 @@ header .header-content nav ul li a:hover{
 }
 
 header .header-content .icons > * {
+    display: inline-block;
     font-size: 16px;
     font-weight: 600;
     padding: 15px;
@@ -128,6 +129,24 @@ header .header-content .icons > *:hover{
 header .header-content .icons{
     display: flex;
     justify-content: space-between;
+}
+
+#cart-btn{
+    position: relative;
+    cursor: pointer;
+}
+
+#cart-btn .badge{
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: inline-block;
+    background-color: red;
+    color: #fff;
+    line-height: 1;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 50%;    
 }
 
 .search-form{
@@ -277,16 +296,23 @@ input{
     line-height: 1.25;
     display: inline-block;
     text-decoration: none;
-    border: 2px solid var(--black);
+    /* border: 2px solid var(--black); */
+    border: 2px solid #ff7800;
+    outline: none;
     border-radius: 5px;
     padding: 8px 25px;
-    color: var(--black);
+    /* color: var(--black); */
+    background-color: #ff7800;
+    color: #fff;
     transition: 0.3s ease;
 }
 
-a.button:hover{
-    background-color: var(--orange);
-    color: var(--light-gray);
+.button:hover{
+    /* background-color: var(--orange); */
+    border: 2px solid #ff7800;
+    background-color: transparent;
+    color: #ff7800;
+    /* color: var(--black); */
 }
 
 .body-section{
@@ -302,7 +328,8 @@ a.button:hover{
 .body-section h2.section-title{
     font-size: 36px;
     font-weight: 600;
-    color: var(--black);
+    /* color: var(--black); */
+    color: #233d63;
     margin-bottom: 45px;
 }
 
@@ -333,6 +360,7 @@ a.button:hover{
 }
 
 .feature-box-container .feature-box img{
+    display: inline-block;
     height: 150px !important;
 }
 
@@ -366,6 +394,10 @@ a.button:hover{
     margin: 0 5px 10px 5px;
     border-radius: 5px;
     flex-basis: 405px;
+}
+
+.feature-box-container .blog-box .blog-img{
+    padding: 5px;
 }
 
 .feature-box-container .blog-box .blog-img img{
@@ -411,6 +443,24 @@ a.button:hover{
     color: var(--light-color);
     margin-bottom: 15px;
 }
+
+.product-box-container .product-box{
+    background-color: #fff;
+    padding: 25px 15px;
+    margin: 5px 5px;
+    outline: 1px solid #cecece;
+    height: 100%;
+}
+
+.product-box-container .product-box img{
+    display: inline-block;
+    /* width: auto;
+    max-width: 100%; */
+    width: auto;
+    height: 180px;
+    object-fit: cover;
+}
+
 
 .products-banner{
     position: relative;

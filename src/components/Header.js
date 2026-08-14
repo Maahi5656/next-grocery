@@ -2,15 +2,31 @@
 
 import React from 'react'
 import Link from "next/link"
+import { useDispatch, useSelector } from 'react-redux'
+
+import { toggleCart } from '@/store/slices/cartSlice'
+
 
 const Header = () => {
+
+    const { cartItems } = useSelector((state)=>state.cart);
+    const dispatch = useDispatch();
+
+    const handleOpenCart = (open) => {
+        dispatch(toggleCart(open));
+    }
+
+    let cartQuantity = cartItems.length;
+
     return (
         <>
             <header>
                 <div className="container">
                     <div className="header-content">
                         <div className="logo">
-                            <a href="#" className="logo"><i className="fas fa-shopping-basket"></i>Groco</a>
+                            <a href="#" className="logo">
+                                <i className="fas fa-shopping-basket"></i>Groco
+                            </a>
                         </div>
                         <div className="main-navbar">
                             <nav>
@@ -39,8 +55,12 @@ const Header = () => {
                         <div className="icons">
                             <div className="fas fa-bars" id="menu-btn"></div>
                             <div className="fas fa-search" id="search-btn"></div>
-                            <div className="fas fa-shopping-cart" id="cart-btn"></div>
-                            <div className="fas fa-user" id="login-btn"></div>
+                            <div className="fas fa-shopping-cart" id="cart-btn" onClick={()=>handleOpenCart(true)}>
+                                <span className="badge">{ cartQuantity }</span>
+                            </div>
+                            <Link href="/login" className="fas fa-user" id="login-btn"></Link>
+                            
+
                         </div>
                     </div>
                 </div>
@@ -49,7 +69,7 @@ const Header = () => {
                     <label className="fas fa-search" htmlFor=""></label>
                 </form>
 
-                <form action="#" className="cart-form">
+                {/* <form action="#" className="cart-form">
                     <div className="cart-box">
                         <div className="cart-item">
                             <img src="./assets/images/cart-img-1.png" alt="" />
@@ -72,7 +92,7 @@ const Header = () => {
                         <p>Don't Have An Account <a href="">Create Now</a> </p>
                         <a href="#" className="button login-button">Login Button</a>
                     </div>
-                </form>
+                </form> */}
             </header>
         </>
     );

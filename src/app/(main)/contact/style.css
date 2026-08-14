@@ -62,13 +62,14 @@
 } */
 
 .contact-form-section .contact-form-content .contact-form input[type="submit"]{
-    display: inline-block;
-    font-size: 19px;
-    font-weight: 500;
-    padding: 15px 20px;
-    border-radius: 5px;
-    border: 1px solid #ff7800;
+color: #f7f7f7;
     background-color: #ff7800;
+    border: 1px solid #ff7800;
+    border-radius: 5px;
     outline: none;
-    color: #f7f7f7;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: 500;
+    display: inline-block;
+    line-height: 1.0;
 }
