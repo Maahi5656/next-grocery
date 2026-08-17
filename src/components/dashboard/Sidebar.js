@@ -1,5 +1,7 @@
 import React from 'react'
 
+import Link from 'next/link'
+
 const Sidebar = () => {
     return (
         <>
@@ -8,26 +10,45 @@ const Sidebar = () => {
                     <li >
                         <a href="#">
                             <span className="icon">
-                                <i className="fas fa-apple" aria-hidden="true"></i>
+                                <i className="fas fa-shopping-basket" aria-hidden="true"></i>
                             </span>
-                            <span className="title"><h2>Brand Name</h2></span>
+                            <span className="title">
+                                <h2>Groco</h2>
+                            </span>
                         </a>
                     </li>
                     <li>
-                        <a href="#">
+                        <Link href="/dashboard">
                             <span className="icon">
                                 <i className="fas fa-home" aria-hidden="true"></i>
                             </span>
                             <span className="title">Dashboard</span>
-                        </a>    
+                        </Link>    
                     </li>
                     <li>
-                        <a href="#">
+                        <Link href="/category">
+                            <span className="icon">
+                                <i className="fas fa-solid fa-layer-group"></i>
+                            </span>
+                            <span className="title">Category</span>
+                        </Link>
+                    </li>
+                    <li>
+                        <Link href="/inventory">
+                            <span className="icon">
+                                {/* <i className="fas fa-users" aria-hidden="true"></i> */}
+                                <i className="fas fa-solid fa-tag"></i>
+                            </span>
+                            <span className="title">Products</span>
+                        </Link>
+                    </li>
+                    <li>
+                        <Link href="/customers">
                             <span className="icon">
                                 <i className="fas fa-users" aria-hidden="true"></i>
                             </span>
                             <span className="title">Customers</span>
-                        </a>
+                        </Link>
                     </li>
                     <li>
                         <a href="#">

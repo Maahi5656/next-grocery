@@ -1,0 +1,41 @@
+.form-field{
+    margin-bottom: 20px;
+}
+
+.form-field label{
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.0;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.form-field input, .form-field select{
+    font-size: 13px;
+    font-weight: 400;
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    padding: 8px;
+    width: 100%;
+}
+
+.card .details{
+    grid-template-columns: 1fr 2fr !important;
+    padding: 20px;
+}
+
+.card .details .recentOrders{
+    display: block !important;
+}
+
+.card .details table{
+    border: 1px solid #cecece;
+    padding: 10px;
+}
+
+.card .details table thead th, 
+.card .details table tbody td{
+    text-align: center;
+}
