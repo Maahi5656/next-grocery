@@ -51,12 +51,12 @@ const Sidebar = () => {
                         </Link>
                     </li>
                     <li>
-                        <a href="#">
+                        <Link href="/messages">
                             <span className="icon">
                                 <i className="fas fa-comment" aria-hidden="true"></i>
                             </span>
                             <span className="title">Message</span>
-                        </a>   
+                        </Link>   
                     </li>
                     <li>
                         <a href="#">

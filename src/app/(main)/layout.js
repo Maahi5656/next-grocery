@@ -8,10 +8,12 @@ import "../globals.css";
 import { useEffect, useState } from "react";
 import { Provider } from "react-redux";
 
+
 import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
 import Cart from "@/components/cart/Cart.jsx";
 import Loader from "@/components/loader/Loader";
+import ToastProvider from "@/components/ToastProvider";
 import store from "@/store/store.js";
 
 // export const metadata = {
@@ -51,15 +53,17 @@ export default function RootLayout({ children }) {
             <Script src="https://kit.fontawesome.com/b23c7cc76f.js" crossOrigin="anonymous" strategy="afterInteractive"/>
             {/* <script src="https://kit.fontawesome.com/b23c7cc76f.js" crossorigin="anonymous"></script> */}
           </head>  
+          <ToastProvider />
             {
               isLoading ? (
                 <Loader />
               ) :(
                 <>
                   <Header />
-                  {children}
+                  {children} 
                   <Cart />
-                  <Footer />                
+                  <Footer />
+              
                 </>
               )
             }

@@ -39,3 +39,25 @@
 .card .details table tbody td{
     text-align: center;
 }
+
+.discountInputField{
+    display: flex;
+}
+
+.discountInputField input{
+    width: 85%;
+    border-radius: 5px 0 0 5px;
+}
+
+.discountInputField select{
+    width: 15%;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    background: #003147;
+    color: #fff;
+    border: 1px solid #003147;
+    border-radius: 0 5px 5px 0;
+    outline: none;
+    cursor: pointer;
+}

@@ -28,6 +28,29 @@ export default function Inventory() {
                                     <input type="text" name="" placeholder='Enter Price of Your Product...' id="" />
                                 </div>
                                 <div className="form-field">
+                                    <label>Discount</label>
+                                    <div className="discountInputField">
+                                        <input type="text" name="" placeholder='Enter Discount of Your Product...' id="" />
+                                        <select name="discountAmount" id="">
+                                            <option value="amount">$</option>
+                                            <option value="discount">%</option>
+                                        </select>
+                                    </div>
+
+                                    {/* <div style={{width:"60%"}}>
+                                        <div style={{marginTop: "2.5px", display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+                                            <div>
+                                                <label style={{display: "inline-block", width:"fit-content", padding:"0 5px 0 0", margin: 0}} htmlFor="">Amount</label>
+                                                <input type="radio" name="" id=""  style={{display: "inline-block", width:"fit-content", padding:"0 5px", margin: 0}} />  
+                                            </div>
+                                            <div>
+                                                <label style={{display: "inline-block", width:"fit-content", padding:"0 5px 0 0", margin: 0}} htmlFor="">Percentage</label>
+                                                <input type="radio" name="" id=""  style={{display: "inline-block", width:"fit-content", padding:"0 5px 0 0", margin: 0}} />
+                                            </div>
+                                        </div>
+                                    </div> */}
+                                </div>
+                                <div className="form-field">
                                     <label>Category</label>
                                     <select name="dietary-preferences" id="dietary-preferences">
                                         <option value="" hidden>--Select Category--</option>
