@@ -11,7 +11,7 @@ export default function Messages() {
 
     const [message, setMessage] = useState([]);
 
-    const getMessage=async()=>{
+    const getMessage=async()=>{ 
         try{
             const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/message`);
             const customerMessages = response.data;

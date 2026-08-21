@@ -10,7 +10,7 @@ export async function GET(){
         const message = await Message.find({});
         
         if(message.length === 0){
-            return NextResponse.json({message: "No Message Found"},{status:404})
+            return NextResponse.json({message: "No Message Found"},{status:404});
         }
 
         return NextResponse.json(message,{status: 200});
