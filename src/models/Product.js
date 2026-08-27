@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+import { type } from "os";
 
 // Create Product Schema
 const productSchema = new Schema({
@@ -6,14 +7,18 @@ const productSchema = new Schema({
         type: String,
         required: true
     },
-    price: {
+    original_price: {
         type: Number,
         required: true
     },
-    discount: {
+    discount_price: {
         type: Number,
         required: false,
         default: 0
+    },
+    net_price: {
+        type: Number,
+        required: true,
     },
     image: {
         type: String,
@@ -24,7 +29,7 @@ const productSchema = new Schema({
         required: true,
         default: null
     },
-    description: {
+    description: { 
         type: String,
         required: false
     },
@@ -43,23 +48,21 @@ const productSchema = new Schema({
         required: false,
         default: null
     },
-    unit: {
-        type: String,
-        required: true,
-        enum: [ "Piece", "Pack", "Box","Packet","Bag","Bottle","Jar","Can","Carton","Pouch","Tube","Roll","Bunch","Dozen","Tray","Kilogram","Gram","Liter","Milliliter"]
-    }
-    // units: {
-    //     name: {
-    //         type: String,
-    //         required: true,
-    //         enum: [ "Piece", "Pack", "Box","Packet","Bag","Bottle","Jar","Can","Carton","Pouch","Tube","Roll","Bunch","Dozen","Tray","Kilogram","Gram","Liter","Milliliter"]
-    //     },
-    //     abbreviation: {
-    //         type: String,
-    //         required: true,
-    //         enum: ["pc", "pack","box", "pkt", "bag", "btl", "jar", "can", "ctn", "pouch", "tube", "roll", "bunch", "doz", "tray", "kg", "g", "L", "ml"]
-    //     }
+    // unit: {
+    //     type: String,
+    //     required: true,
+    //     enum: [ "Piece", "Pack", "Box","Packet","Bag","Bottle","Jar","Can","Carton","Pouch","Tube","Roll","Bunch","Dozen","Tray","Kilogram","Gram","Liter","Milliliter"]
     // }
+    units: {
+        name: {
+            type: String,
+            required: true,
+        },
+        abbreviation: {
+            type: String,
+            required: true,
+        }
+    }
 },{ timestamps: true });
 
 const Product = mongoose.models.Product || mongoose.model("Product", productSchema);

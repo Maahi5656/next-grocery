@@ -76,13 +76,13 @@ export default function Category() {
     const editCategory=async(id)=>{
         try {
             setEditId(id);
-
+            
             const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category/${id}`);
             const category = response.data;
-
+            
             setEditIdImage(category.image);
             setName(category.name);
-
+            
             console.log(category);
         }catch(error){
             console.error(error);
@@ -93,6 +93,8 @@ export default function Category() {
 
     const deleteCategory=async(id)=>{
         try{
+            setEditId(null);
+
             const response = await axios.delete(`${process.env.NEXT_PUBLIC_APP_URL}/api/category/${id}`);
             const categoryRemoved = response.data;
 

@@ -37,6 +37,9 @@
 
 .card .details table thead th, 
 .card .details table tbody td{
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.0;
     text-align: center;
 }
 

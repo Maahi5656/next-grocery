@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
   useEffect(()=>{
 
     const preLoader=()=>{
-      setTimeout(()=>{
+      setTimeout(()=>{ 
         setIsLoading(false);
       }, 4000);
     }

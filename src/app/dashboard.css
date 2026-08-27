@@ -236,8 +236,7 @@ body{
     display: block;
     margin-bottom: 10px;
 }
-
-.form-field input, .form-field select{
+.form-field textarea, .form-field input, .form-field select{
     font-size: 13px;
     font-weight: 400;
     display: block;
@@ -439,12 +438,18 @@ span.status.inprogress{
     color: #999;
 }
 
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* Enables horizontal scrolling when content overflows */
+}
+
 .updateButton{
     display: inline-block;
     font-size: 14px;
     font-weight: 700;
+    line-height: 1.0;
     padding: 10px 15px;
-    margin: 0 5px;
+    margin: 5px;
     background-color: #f9ca3f;
     color: #fff;
     border-radius: 5px;
@@ -457,8 +462,9 @@ span.status.inprogress{
     display: inline-block;
     font-size: 14px;
     font-weight: 700;
+    line-height: 1.0;
     padding: 10px 15px;
-    margin: 0 5px;
+    margin: 5px;
     background-color: #f00;
     color: #fff;
     border-radius: 5px;
