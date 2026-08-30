@@ -241,7 +241,7 @@ export default function Inventory() {
 
     const deleteProduct=async(id)=>{
         try{
-            setEditId("");
+            setEditId(null);
 
             const response = await axios.delete(`${process.env.NEXT_PUBLIC_APP_URL}/api/inventory/${id}`); 
             const deletedProduct = response.data;
@@ -383,8 +383,8 @@ export default function Inventory() {
             <div className="card">
                 <div className="details" id="meal-plan-details">
                     <div className="recentCustomers">
-                        <div className="cardHeader">
-                        </div>
+                        {/* <div className="cardHeader">
+                        </div> */}
                         <div className="cardBody">
                             {
                                  !editId ? (
@@ -456,6 +456,7 @@ export default function Inventory() {
                                         <div className='create-button-div' style={{textAlign: "right"}}>
                                             <button className='btn' onClick={goBack}>Go Back</button>
                                         </div>
+                                        <br />
                                         <form onSubmit={handleUpdate} className="weekly-meal-form" id="updateProduct">
                                             <div className="header-field">
                                                 <h2>Update Product</h2>

@@ -152,6 +152,25 @@
   font-size: 1.4rem;
 }
 
+.cart_foot .view_cart_btn{
+  display: inline-block;
+  /* font-size: 14px; */
+  font-weight: bold;
+  line-height: 1.0;
+  background-color: orangered;
+  border: 2px solid orangered;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.cart_foot .view_cart_btn:hover{
+  color: orangered;
+  background-color: #fff;
+}
+
 .cart_foot .checkout_btn {
   background-color: #ebedf0;
   color: #000;

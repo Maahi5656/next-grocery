@@ -6,7 +6,6 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { useDispatch } from 'react-redux'
 
-// import { PRODUCTS } from '@/product'
 import { addItem } from '@/store/slices/cartSlice'
 
 const ProductCard = ({product}) => {
@@ -27,10 +26,10 @@ const ProductCard = ({product}) => {
 
 
     return (
-        <div className="product-box feature-box" key={product.id}>
-            <Image src={product.image} alt={product.name} />
+        <div className="product-box feature-box" key={product._id}>
+            <Image src={product.image} alt={product.name} width={200} height={200} />
             <h2>{ product.name }</h2>
-            <p><b>Price:</b> ${ product.price.toLocaleString() }</p>
+            <p><b>Price:</b> ${ Number(product.net_price) }</p>
             <button className="button add-cart-button" onClick={handleAddToCart}>{isAddedToCart ? "Added" : "Add To Cart"}</button>
         </div>  
     )

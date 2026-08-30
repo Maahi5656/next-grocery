@@ -279,6 +279,7 @@ header .header-content .icons{
     color: var(--light-color);
 }
 
+select,
 input{
     width: 100%;
     padding: 10px 15px;
@@ -342,16 +343,18 @@ input{
     margin-left: 10px;
 }
 
-.feature-box-container{
+.feature-items-container{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 15px;
 }
 
 .feature-box-container .feature-box{
     background-color: #fff;
     padding: 25px 15px;
-    margin: 0 5px 10px 5px;
+    margin: 0;
+    /* margin: 0 5px 10px 5px; */
     outline: 1px solid #cecece;
     outline-offset: -10px;
     box-shadow: var(--box-shadow);
@@ -391,18 +394,20 @@ input{
 .feature-box-container .blog-box{
     background-color: #fff;
     box-shadow: var(--box-shadow);
-    margin: 0 5px 10px 5px;
+    /* margin: 0 5px 10px 5px; */
+    margin: 0;
     border-radius: 5px;
     flex-basis: 405px;
 }
 
-.feature-box-container .blog-box .blog-img{
+/* .feature-box-container .blog-box .blog-img{
     padding: 5px;
-}
+} */
 
 .feature-box-container .blog-box .blog-img img{
     width: 100%;
-    height: 290px;
+    /* height: 290px; */
+    height: 200;
     border-radius: 5px 5px 0 0;
 }
 
@@ -449,6 +454,7 @@ input{
     padding: 25px 15px;
     margin: 5px 5px;
     outline: 1px solid #cecece;
+    outline-offset: -10px;
     height: 100%;
 }
 
@@ -560,4 +566,14 @@ footer .footer-content ul li a > i {
     margin-right: 10px;
     width: 16px;
     text-align: center;
+}
+
+.slick-slide>div{
+    margin: 0 10px;
+    overflow: hidden;
+}
+
+button.slick-arrow::before{
+    color:#ff7800;
+    opacity: 1;
 }

@@ -9,24 +9,29 @@ const cartSlice = createSlice({
     name: "cart",
     initialState,
     reducers: {
-        toggleCart(state, action){
+        toggleCart(state, action){ 
             state.isCartOpen = action.payload;
         },
         addItem(state, action){
-            const existingItems = state.cartItems.find((item)=>item.id === action.payload.id);
+            const product = action.payload;
+            const existingItems = state.cartItems.find((item)=>item._id === product._id);
 
             if(existingItems){
                 existingItems.quantity++;
             }else{
-                state.cartItems.push(action.payload);
+                // state.cartItems.push(action.payload);
+                state.cartItems.push({
+                    ...product,
+                    quantity: 1,
+                });
             }
         },
         removeItem(state, action){
-            state.cartItems = state.cartItems.filter((item)=>item.id !== action.payload);
+            state.cartItems = state.cartItems.filter((item)=>item._id !== action.payload);
         },
         incrementItem(state, action){
             state.cartItems = state.cartItems.map((item)=>{
-                if(item.id === action.payload){
+                if(item._id === action.payload){
                     item.quantity++;
                 }
                 return item;
@@ -34,7 +39,7 @@ const cartSlice = createSlice({
         },
         decrementItem(state, action){
             state.cartItems = state.cartItems.map((item)=>{
-                if(item.id === action.payload){
+                if(item._id === action.payload){
                     item.quantity--;          
                 }
                 return item;

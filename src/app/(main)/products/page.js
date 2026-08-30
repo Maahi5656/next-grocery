@@ -4,6 +4,7 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { useDispatch } from 'react-redux'
+import axios from 'axios'
 
 import { PRODUCTS } from '@/product'
 import ProductCard from '@/components/ProductCard'
@@ -11,24 +12,58 @@ import { addItem } from '@/store/slices/cartSlice'
 
 const Products = () => {
 
-    // const [products, setProducts] = useState([]); 
-    // const [isAddedToCart, setIsAddedToCart] = useState(false);
-    // const dispatch = useDispatch();
+    const [products, setProducts] = useState([]); 
+    const [categories, setCategories] = useState([]);
 
-    // useEffect(()=>{
-    //     setProducts(PRODUCTS);
-    // },[]);
+    const fetchProducts=async()=>{
+        try{
+  
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/inventory`); 
+            const products = response.data;
 
-    // const handleAddToCart=(item)=>{
-    //     dispatch(addItem(item));
-    //     setIsAddedToCart(true);
+            // console.log(products)
 
-    //     setTimeout(()=>{
-    //         setIsAddedToCart(false);
-    //     }, 1000)
-    // };
+            if(products.length === 0){
+                setProducts([])
+            }
 
-    // console.log(products);
+            setProducts(products);
+
+        }catch(error){
+            console.log(error.message);               
+        }
+    }
+
+    const fetchCategories=async()=>{
+        try{
+
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
+            const categories = response.data;
+
+            // console.log(categories)
+
+            if(categories.length === 0){
+                setCategories([]);
+            }
+
+            setCategories(categories);
+
+        }catch(error){
+            console.log(error.message);            
+        }
+    }
+
+    useEffect(()=>{
+        
+        const fetchData = async()=>{
+            await fetchProducts();
+            await fetchCategories();
+        }
+
+        fetchData();
+
+    },[]);
+
 
     return (
         <>
@@ -43,36 +78,36 @@ const Products = () => {
                 <div className="product-content body-section-content">
                     <div className="container">
                         <h2 className="section-title">Our<span className="section-title">Products</span></h2> 
-                        <ul className="product-category-list">
-                            <li><a href=""></a>All</li>
-                            <li><a href=""></a>Fresh Vegetables</li>
-                            <li><a href=""></a>Frest Fruits</li>
-                            <li><a href=""></a>Diary Products</li>
-                            <li><a href=""></a>Meats</li>
-                        </ul>
-                        <div className="feature-box-container product-box-container">
+                        {
+                            categories.length > 0 ? (
+                            <ul className="product-category-list">
+                                <li><a href=""></a>All</li>
+                                {
+                                    categories.map((category)=>(<li key={category._id}><a href=""></a>{category.name}</li>))
+                                }
+                            </ul>
+                            ) : (
+                            <ul className="product-category-list">
+                                <li><a href=""></a>All</li>
+                                <li><a href=""></a>Fresh Vegetables</li>
+                                <li><a href=""></a>Frest Fruits</li>
+                                <li><a href=""></a>Diary Products</li>
+                                <li><a href=""></a>Meats</li>
+                            </ul>
+                            )
+                        }
+
+                        <div className="feature-items-container product-box-container">
                             {
-                                PRODUCTS.map((item)=>(
-                                    <ProductCard key={item.id} product={item} />
-                                )
-                                    // return (
-                                    //     <div className="product-box feature-box" key={index}>
-                                    //         <Image src={product.image} alt={product.image} />
-                                    //         <h2>{ product.name }</h2>
-                                    //         <p><b>Price:</b> ${ product.price.toLocaleString() }</p>
-                                    //         <button className="button add-cart-button" onClick={()=>handleAddToCart(product)}>{isAddedToCart ? "Added" : "Add To Cart"}</button>
-                                    //     </div>                                        
-                                    // )
-                                // })
+                                products.length > 0 ? products.map((item)=>( 
+                                    <ProductCard key={item._id} product={item} />
+                                )) : (
+                                        PRODUCTS.map((item)=>(
+                                            <ProductCard key={item.id} product={item} />
+                                        )                                    
+                                    )
                                 )
                             }                            
-                            {/* 
-                            <div className="product-box feature-box">
-                                <img src="./assets/images/product-11.png" />
-                                <h2>Chicken</h2>
-                                <p>Upto 45% Off</p>
-                                <a href="" className="button add-cart-button">Add To Cart</a>
-                            </div> */}
                         </div>
                     </div>
                 </div>

@@ -1,0 +1,109 @@
+.billing-section{
+    padding: 45px 0 !important;
+}
+
+.billing-items{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: start;
+    padding: 45px 0;
+}
+
+.billing-items .billing-address{
+    width: 50%;
+}
+
+.billing-items .billing-info{
+    width: 40%;
+}
+
+.billingForm{
+    position: relative;
+    background-color: #fff;
+    border-radius: 10px;
+    /* display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px; */
+    box-shadow: 0 3px 15px #0003;
+    padding: 15px;
+    /* margin-bottom: 15px; */
+    border: 2px solid #cecece;
+}
+
+.billingForm tr td{
+    padding: 0 15px;
+}
+
+.billingForm tr input, 
+.billingForm tr select{
+    margin-top: 10px !important;}
+
+.billingForm tr label{
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.0;
+}
+
+.billing-info{
+
+}
+
+.billing-info .checkoutForm{
+    background-color: #fff;
+    border: 2px solid #cecece;
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 3px 15px #0003;
+}
+
+.billing-info .checkoutForm table{
+    width: 100%;
+}
+
+.billing-info .checkoutForm table tr td:first-child{
+    text-align: left;
+}
+
+
+.billing-info .checkoutForm table tr td:last-child{
+    text-align: right;
+}
+
+.billing-info .checkoutForm table tr td{
+    width: 50%;
+    padding: 5px 0;
+}
+
+.link-button {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    background-color: #131313;
+    border: 2px solid #131313;
+    border-radius: 8px;
+    width: 100%;
+    /* margin: 10px 0; */
+    padding: 8px 25px;
+    transition: all .3s;
+    text-decoration: none;
+}
+
+@media(max-width: 992px) {
+    .billing-items{
+        flex-direction: column;
+    }
+
+    .billing-items .billing-address, .billing-items .billing-info{
+        width: 100%;
+    }
+
+    .billingForm{
+        margin-bottom: 15px;
+    }
+}
