@@ -8,12 +8,15 @@ import "../globals.css";
 import { useEffect, useState } from "react";
 import { Provider } from "react-redux";
 
+import AuthProvider from "@/libs/SessionProvider";
 
 import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
 import Cart from "@/components/cart/Cart.jsx";
 import Loader from "@/components/loader/Loader";
 import ToastProvider from "@/components/ToastProvider";
+
+
 import store from "@/store/store.js";
 
 // export const metadata = {
@@ -28,46 +31,51 @@ const poppins = Poppins({
 
 export default function RootLayout({ children }) {
 
+  // const session = await getServerSession();
+
   // loader state
-  const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(()=>{
+    useEffect(()=>{
 
-    const preLoader=()=>{
-      setTimeout(()=>{ 
-        setIsLoading(false);
-      }, 4000);
-    }
+        // Creating timer and preloader
+        const preLoader=()=>{
+            setTimeout(()=>{ 
+                setIsLoading(false);
+            }, 3000);
+        }
 
-    preLoader();
+        preLoader();
 
-  }, []);
+    }, []);
 
   return (   
     <html lang="en">
       <body className={poppins.className}>
-        <Provider store={store}>
-          <head>
-            {/* <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossOrigin="anonymous" />  */}
-            {/* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossOrigin="anonymous"></script> */}
-            <Script src="https://kit.fontawesome.com/b23c7cc76f.js" crossOrigin="anonymous" strategy="afterInteractive"/>
-            {/* <script src="https://kit.fontawesome.com/b23c7cc76f.js" crossorigin="anonymous"></script> */}
-          </head>  
-          <ToastProvider />
-            {
-              isLoading ? (
-                <Loader />
-              ) :(
-                <>
-                  <Header />
-                  {children} 
-                  <Cart />
-                  <Footer />
-              
-                </>
-              )
-            }
-        </Provider>
+        
+          <Provider store={store}>
+            <head>
+              {/* <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossOrigin="anonymous" />  */}
+              {/* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossOrigin="anonymous"></script> */}
+              <Script src="https://kit.fontawesome.com/b23c7cc76f.js" crossOrigin="anonymous" strategy="afterInteractive"/>
+              {/* <script src="https://kit.fontawesome.com/b23c7cc76f.js" crossorigin="anonymous"></script> */}
+            </head>
+            <AuthProvider>
+              <ToastProvider />
+              {
+                  isLoading ? (
+                      <Loader />
+                  ) : (
+                    <>
+                      <Header />
+                          {children} 
+                      <Cart />
+                      <Footer />  
+                    </>
+                  )
+              } 
+            </AuthProvider>
+          </Provider>
       </body>
 
     </html>

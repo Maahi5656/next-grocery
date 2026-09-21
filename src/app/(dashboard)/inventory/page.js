@@ -56,7 +56,7 @@ export default function Inventory() {
 
     const [categories, setCategories] = useState([]);
     const [products, setProducts] = useState([]);
-    const [units, setUnits] = useState([]);
+    const [units, setUnits] = useState(productUnits);
 
     const [image, setImage] = useState(null);
     const [name, setName] = useState("");
@@ -73,39 +73,42 @@ export default function Inventory() {
     const [editIdImage, setEditIdImage] = useState(null);
     
 
-
-    const getCategories=async() => {
-        try{
-            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
-            const categories = response.data;
-            setCategories(categories);
-        }catch(error){
-            console.log(error.message);
-        }
-    }
-
-    const getProducts=async()=>{
-        try{
-            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/inventory`);
-            const products = response.data;
-
-            if(products.length === 0){
-                setProducts([]);
-            }
-
-            setProducts(products);
-        }catch(error){
-            console.log(error.message);
-            toast.error(error.message);
-        }
-    }
-
-
     useEffect(()=>{
-        setUnits(productUnits);
+        const getCategories=async() => {
+            try{
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
+                const categories = response.data;
+                setCategories(categories);
+            }catch(error){
+                console.log(error.message);
+            }
+        }
+
+        const getProducts=async()=>{
+            try{
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/inventory`);
+                const products = response.data;
+
+                if(products.length === 0){
+                    setProducts([]);
+                }
+
+                setProducts(products);
+            }catch(error){
+                console.log(error.message);
+                toast.error(error.message);
+            }
+        }
+
+
+    
+        
         getCategories();
         getProducts();
+        
     }, []);
+
+    // setUnits(productUnits);
 
     const handleSubmit=async(e)=>{
         e.preventDefault();
@@ -135,7 +138,7 @@ export default function Inventory() {
             formData.append('product_discount', discountValue);
             formData.append('discount_type', discountType);
             formData.append('product_quantity', stockQuantity);
-            formData.append('product_category', category);
+            formData.append('product_category', category); 
             formData.append('unit_name', selectedUnit.name);
             formData.append('unit_abbreviation', selectedUnit.abbreviation);
             formData.append('product_desciption', description);

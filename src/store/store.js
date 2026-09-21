@@ -8,4 +8,14 @@ const store = configureStore({
     },
 });
 
+store.subscribe(()=>{
+    // subscribe() runs whenever the Redux state changes
+    const cartItems = store.getState().cart.cartItems;
+
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+});
+
+
+
 export default store;

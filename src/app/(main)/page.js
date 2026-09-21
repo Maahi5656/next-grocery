@@ -17,13 +17,13 @@ import { PRODUCTS } from '@/product'
 
 export default function Home() {
 
-    let settings = {
-        dots: true,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-    }
+    // let settings = {
+    //     dots: true,
+    //     infinite: true,
+    //     speed: 500,
+    //     slidesToShow: 1,
+    //     slidesToScroll: 1,
+    // }
 
     // products and categories
     const [products, setProducts] = useState([]); 
@@ -33,39 +33,7 @@ export default function Home() {
     const {isCartOpen, cartItems} = useSelector(state=>state.cart);
     const dispatch = useDispatch();
 
-    const fetchCategories=async()=>{
-        try{
 
-            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
-            const categories = response.data;
-
-            if(categories.length === 0){
-                setCategories([]);
-            }
-
-            setCategories(categories);
-
-        }catch(error){
-            console.log(error.message);            
-        }
-    }
-
-    const fetchProducts=async()=>{
-        try{
-  
-            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/inventory`); 
-            const products = response.data;
-
-            if(products.length === 0){
-                setProducts([])
-            }
-
-            setProducts(products);
-
-        }catch(error){
-            console.log(error.message);               
-        }
-    }
 
     const handleCartOpen=(open)=>{
         dispatch(toggleCart(open));
@@ -82,9 +50,44 @@ export default function Home() {
 
     // lets create async method
     useEffect(()=>{
-        // setProducts(PRODUCTS);
+        // setProducts(PRODUCTS)
+        const fetchCategories=async()=>{
+            try{
+            
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
+                const categories = response.data;
+            
+                if(categories.length === 0){
+                    setCategories([]);
+                }
+            
+                setCategories(categories);
+            
+            }catch(error){
+                console.log(error.message);            
+            }
+        }
+    
+        const fetchProducts=async()=>{
+            try{
+            
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/inventory`); 
+                const products = response.data;
+            
+                if(products.length === 0){
+                    setProducts([])
+                }
+            
+                setProducts(products);
+            
+            }catch(error){
+                console.log(error.message);               
+            }
+        }
+    
         fetchCategories();
         fetchProducts()
+
     }, []);
 
     console.log(products);
@@ -142,7 +145,32 @@ export default function Home() {
                                     speed={500}
                                     slidesToShow={4}
                                     slidesToScroll={4}
-                                >
+                                    responsive={[ 
+                                            {
+                                                breakpoint: 1024, // Tablets and small desktops
+                                                settings: {
+                                                    slidesToShow: 3,
+                                                    slidesToScroll: 3,
+                                                    dots: true
+                                                }
+                                            },
+                                            {
+                                                breakpoint: 768, // Small tablets and large mobile phones
+                                                settings: {
+                                                    slidesToShow: 2,
+                                                    slidesToScroll: 2,
+                                                    initialSlide: 2
+                                                }
+                                            },
+                                            {
+                                                breakpoint: 480, // Small mobile phones
+                                                settings: {
+                                                    slidesToShow: 1,
+                                                    slidesToScroll: 1
+                                                }
+                                            }
+                                    ]}
+                                    >
                                     {
                                         categories.map((category,index)=>{
                                             return (
@@ -157,7 +185,7 @@ export default function Home() {
                                     }
                                 </Slider>
                             ) : (
-                                <>
+                                <div className="feature-items-container">
                                     <div className="product-box feature-box">
                                         <Image src="/images/vegetable.png" alt="Vegetables" width={200} height={200} />
                                         <h2>Vegetables</h2>
@@ -176,7 +204,7 @@ export default function Home() {
                                         <Image src="/images/meat.png" alt="Free Meat" width={200} height={200} />
                                          <h2>Frest Meat</h2>
                                     </div>                                       
-                                </>
+                                </div>
                             )
                         }
                     </div>
@@ -197,7 +225,31 @@ export default function Home() {
                                     speed={500}
                                     slidesToShow={4}
                                     slidesToScroll={4}
-                                >
+                                    responsive={[ 
+                                        {
+                                            breakpoint: 1024, // Tablets and small desktops
+                                            settings: {
+                                                slidesToShow: 3,
+                                                slidesToScroll: 3,
+                                                dots: true
+                                            }
+                                        },
+                                        {
+                                            breakpoint: 768, // Small tablets and large mobile phones
+                                            settings: {
+                                                slidesToShow: 2,
+                                                slidesToScroll: 2,
+                                                initialSlide: 2
+                                            }
+                                        },
+                                        {
+                                            breakpoint: 480, // Small mobile phones
+                                            settings: {
+                                                slidesToShow: 1,
+                                                slidesToScroll: 1
+                                            }
+                                        }
+                                    ]}>
                                     {
                                         products.map((product,index)=>{
                                             return (
@@ -216,7 +268,7 @@ export default function Home() {
                                     }
                                 </Slider>
                             ) : (
-                                <>
+                                <div className="feature-items-container">
                                     <div className="product-box feature-box">
                                         <img src="/images/product-1.png" />
                                         <h2>Oranges</h2>
@@ -235,7 +287,7 @@ export default function Home() {
                                         <p>Upto 45% Off</p>
                                         <a href="" className="button add-cart-button">Add To Cart</a>
                                     </div>
-                                </>
+                                </div>
                             )
                         }
                     </div>
@@ -256,7 +308,31 @@ export default function Home() {
                             speed={500}
                             slidesToShow={4}
                             slidesToScroll={4}
-                        >
+                            responsive={[ 
+                                {
+                                    breakpoint: 1024, // Tablets and small desktops
+                                    settings: {
+                                        slidesToShow: 3,
+                                        slidesToScroll: 3,
+                                        dots: true
+                                    }
+                                },
+                                {
+                                    breakpoint: 768, // Small tablets and large mobile phones
+                                    settings: {
+                                        slidesToShow: 2,
+                                        slidesToScroll: 2,
+                                        initialSlide: 2
+                                    }
+                                },
+                                {
+                                    breakpoint: 480, // Small mobile phones
+                                    settings: {
+                                        slidesToShow: 1,
+                                        slidesToScroll: 1
+                                    }
+                                }
+                            ]}>
                             <div className="blog-box">
                                 <div className="blog-img">
                                     <img src="/images/blog-1.jpg" alt="" />

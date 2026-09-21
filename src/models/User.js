@@ -5,11 +5,11 @@ const userSchema = new Schema({
     username: {
         type: String,
         required: true,
-        unique: true
+        unique: false
     },
     fullname: {
         type: String,
-        required: true
+        required: false
     },
     email: {
         type: String,
@@ -31,12 +31,13 @@ const userSchema = new Schema({
     gender: {
         type: String,
         enum: ["male", "female"],
-        default: "customer",
+        // default: "customer",
         required: false
     },
     userType: {
         type: String,
         enum: ["customer", "admin"],
+        default: "customer",
         required: true
     },
     

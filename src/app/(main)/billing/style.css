@@ -92,6 +92,12 @@
     padding: 8px 25px;
     transition: all .3s;
     text-decoration: none;
+    transition: 0.3s;
+}
+
+.link-button:hover{
+    color: #131313;
+    background-color: transparent;
 }
 
 @media(max-width: 992px) {

@@ -10,7 +10,7 @@ export async function GET(){
 
         if(products.length === 0){
             return NextResponse.json({message: "No Products Found"}, {status: 404})
-        }
+        } 
 
         return NextResponse.json(products, {status: 200});
     }catch(error){

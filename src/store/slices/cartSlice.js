@@ -1,8 +1,28 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const getInitialCartItems=()=>{
+    
+    // localStorage doesn't exist on the server
+    // therefore we first check whether window exists
+    if(typeof window === "undefined"){
+        // Currently on the server
+        return [];
+    }
+
+    const savedCartItems = localStorage.getItem("cartItems");
+
+    if(savedCartItems){
+        //Convert the JSON string back to JavaScript Array
+        return JSON.parse(savedCartItems);
+    }
+
+    return [];
+}
+
 const initialState = {
     isCartOpen: false,
-    cartItems: [],
+    // cartItems: [],
+    cartItems: getInitialCartItems(),
 };
 
 const cartSlice = createSlice({

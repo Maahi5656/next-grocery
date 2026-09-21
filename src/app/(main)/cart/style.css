@@ -74,6 +74,10 @@
     cursor: pointer;
 }
 
+.cart .cartItems .cartItem:last-child{
+    margin-bottom: 0;
+}
+
 .countHandler{
     display: flex;
     max-width: fit-content;
@@ -154,6 +158,8 @@
     .cart .cartItems, .cart .checkout{
         width: 100%;
     }
+
+
 
     .cartItems{
         margin-bottom: 15px;

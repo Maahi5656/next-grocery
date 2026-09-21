@@ -20,24 +20,23 @@ export default function Category() {
     const [editIdImage, setEditIdImage] = useState(null);
     // const [editIdCategory, setEditIDCategory] = useState("");
 
+    useEffect(()=>{ 
+        const getCategory=async()=>{
+            try{
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
+                const categories = response.data;
 
-    const getCategory=async()=>{
-        try{
-            const response = await axios.get(`${process.env.NEXT_PUBLIC_APP_URL}/api/category`);
-            const categories = response.data;
+                if(categories.length === 0){
+                    setCategories([]);
+                }
 
-            if(categories.length === 0){
-                setCategories([]);
-            }
+                setCategories(categories);
+            }catch(error){
+                console.error(error);
+                toast.error(error);
+            }   
+        }
 
-            setCategories(categories);
-        }catch(error){
-            console.error(error);
-            toast.error(error);
-        }   
-    }
-
-    useEffect(()=>{
         getCategory();
     }, []);
 
@@ -131,7 +130,7 @@ export default function Category() {
             toast.success("Category Updated Successfully");
             
             // Reset form
-            setEditId(null);
+            setEditId(null); 
             setEditIdImage(null);
             setName("");
             setImage(null);

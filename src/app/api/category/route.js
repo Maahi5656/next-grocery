@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import fs from 'fs'
 import path from 'path'
 
-import connect from "@/libs/db";
+import connect from "@/libs/db"; 
 import Category from "@/models/Category";
 
 export async function GET(){

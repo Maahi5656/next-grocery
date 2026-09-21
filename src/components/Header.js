@@ -5,12 +5,18 @@ import Link from "next/link"
 import { useDispatch, useSelector } from 'react-redux'
 
 import { toggleCart } from '@/store/slices/cartSlice'
+import { useSession, signOut } from 'next-auth/react'
 
 
 const Header = () => {
 
     const { cartItems } = useSelector((state)=>state.cart);
     const dispatch = useDispatch();
+
+    const {data: session, status:sessionStatus} = useSession();
+
+    console.log(session);
+    console.log(status);
 
     const handleOpenCart = (open) => {
         dispatch(toggleCart(open));
@@ -58,8 +64,17 @@ const Header = () => {
                             <div className="fas fa-shopping-cart" id="cart-btn" onClick={()=>handleOpenCart(true)}>
                                 <span className="badge">{ cartQuantity }</span>
                             </div>
-                            <Link href="/login" className="fas fa-user" id="login-btn"></Link>
-                            
+                            {
+                                sessionStatus === "authenticated" ? (
+                                    <button onClick={signOut} className="fas fa-user" id="login-btn">
+                                        <b className='px-1'>Logout</b>
+                                    </button>
+                                ) : (
+                                    <Link href="/login" className="fas fa-user" id="login-btn">
+                                        <b className='px-1'>Login</b>
+                                    </Link>
+                                )
+                            }                            
 
                         </div>
                     </div>
